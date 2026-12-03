@@ -5,7 +5,51 @@
 
 int main()
 {
-    std::cout << "Hello World!\n";
+
+	constexpr std::size_t ARR_LENGTH = 20;
+	constexpr int MIN_LESSON = 1;
+	constexpr int MAX_LESSON = static_cast<int>(ARR_LENGTH);
+	constexpr int MIN_MARK = 1;
+	constexpr int MAX_MARK = 5;
+
+	int marks[ARR_LENGTH] = {}; // Использую сырой массив, а не контейнер
+
+	int lesson_number = 0;
+	int mark = 0;
+
+	std::cout << "Lesson for mark insert in range " << MIN_LESSON << " - " << MAX_LESSON << ": ";
+
+   // Корректность ввода проверил сразу в условии. Можно проверять ещё на дроби, лишние пробелы, текст после цифры
+	if (!(std::cin >> lesson_number) || lesson_number < MIN_LESSON || lesson_number > MAX_LESSON)
+	{
+		std::cerr << "Error: Invalid lesson number! Try again!\n";
+		return 1;
+	}
+
+	std::cout << "Necessary mark in range " << MIN_MARK << " - " << MAX_MARK << ": ";
+
+	// Снова корректность ввода проверил сразу в условии
+	if (!(std::cin >> mark) || mark < MIN_MARK || mark > MAX_MARK)
+	{
+		std::cerr << "Error: Invalid mark value! Try again!\n";
+		return 1;
+	}
+
+	marks[lesson_number - 1] = mark;
+
+	for (std::size_t i = 0; i < ARR_LENGTH; i++)
+	{
+		if (marks[i] == 0) {
+			std::cout << "lesson " << (i + 1) << " has no mark\n";
+		}
+		else {
+			std::cout << "lesson " << (i + 1) << " mark is " << marks[i] << '\n';
+		}
+
+
+	}
+
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
